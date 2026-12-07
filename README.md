@@ -2,7 +2,7 @@
 
 NLP pipeline developed by Toheeb Sodiq and Maite Arribas (Imperial College London) to identify patients' smoking status from free-text clinical notes in the electronic health record. Each note is classified into one of five NHS categories. The predictions are combined with structured EHR data and used to estimate smoking prevalence across the Trust and to explore factors associated with recorded smoking. 
 
-This repo does not contain any data; it only shares the code for anyone interested.
+**This repo does not contain any data; it only shares the code for anyone interested.**
 
 The best-performing model is a fine-tuned ClinicalBERT classifier, referred to below as **ClinicalSmokeBERT**.
 
@@ -24,13 +24,13 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 
 ```
 .
-├── 1_preprocessing_repo/            # Data extraction, cleaning, sampling for annotation, train/test split
+├── 1_pre_processing/            # Data extraction, cleaning, sampling for annotation, train/test split
 │   ├── 1_pre_processing.ipynb
 │   ├── 2_sampling_evaluation_data.ipynb
 │   ├── 3_sampling_training_data.ipynb
 │   └── 4_split_training_data.ipynb
 │
-├── 2_training_repo/                 # Model development
+├── 2_training/                 # Model development
 │   ├── pretrained_models_training/
 │   │   └── main.ipynb               # Fine-tuning of BERT-family models (Optuna + MLflow)
 │   └── traditional_ml_training/
@@ -39,7 +39,7 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 │       ├── mlflow_utils/            # Helpers for logging datasets, models and metrics to MLflow
 │       └── utils/                   # Text preprocessing, BERT vectoriser, param grids, file helpers
 │
-└── 3_analysis_repo/                 # End-to-end inference and prevalence analysis
+└── 3_analysis/                 # End-to-end inference and prevalence analysis
     ├── main.ipynb                   # Orchestrates the pipeline steps
     └── src/
         ├── config_march.py          # Run configuration (steps to run, queries, tables, model paths)
@@ -60,7 +60,7 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 
 ## Pipeline overview
 
-### 1. Preprocessing (`1_preprocessing_repo/`)
+### 1. Preprocessing (`1_pre_processing/`)
 
 1. **Pre-processing.** Extracts free text, searches for smoking-related keywords (e.g. `smok`, `tobac`, `nicoti`, `cig`, `vap`, `juul`, `varenicline`, `bupropion`) and keeps a window of words around each match. Overlapping windows are merged.
 2. **Evaluation sample.** Selects one event per patient to keep data points independent. Edge cases such as recent quitters (stopped ≤4 weeks ago) are upsampled. Events are then split into reviewer batches with a 10% overlap between consecutive batches, which is used to measure inter-rater agreement. The sample is checked against the full data by source system, free-text type, ward and diagnosis codes.
@@ -69,7 +69,7 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 
 Annotation was carried out in a Streamlit labelling app, which reads from the Snowflake tables written by these notebooks.
 
-### 2. Model training (`2_training_repo/`)
+### 2. Model training (`2_training/`)
 
 **Pretrained transformer models** (`pretrained_models_training/main.ipynb`)
 - Models compared: BioBERT v1.1, Bio_ClinicalBERT, ClinicalBERT, MedBERT and BioClinical-ModernBERT.
@@ -85,7 +85,7 @@ Annotation was carried out in a Streamlit labelling app, which reads from the Sn
 - Tuning uses `RandomizedSearchCV` with 10-fold stratified CV and macro-F1 as the refit metric.
 - Validation outputs per-class reports, ROC curves, confusion matrices, bootstrap 95% CIs and misclassified-case logs.
 
-### 3. Inference and analysis (`3_analysis_repo/`)
+### 3. Inference and analysis (`3_analysis/`)
 
 `main.ipynb` runs whichever steps are switched on in `src/config_march.py`:
 
@@ -109,7 +109,7 @@ Annotation was carried out in a Streamlit labelling app, which reads from the Sn
 
 ## Data and governance
 
-This repository contains **code only**. No patient data, model weights or outputs are included. 
+This repository contains **code only**. It includes no patient data, model weights, or outputs. 
 
 ---
 
