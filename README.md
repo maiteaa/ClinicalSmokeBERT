@@ -79,7 +79,7 @@ Annotation was carried out in a Streamlit labelling app (see Step 4_annotation),
 - Hyperparameters (learning rate, epochs, batch size, weight decay) are tuned with Optuna, first over a default search space and then over narrower ranges around the best result.
 - Layer-freezing experiments: fully unfrozen, 1–3 encoder layers frozen, and with or without frozen embeddings.
 - Confidence scores are calibrated with temperature scaling.
-- The final model is evaluated on the held-out test set and on external holdout data.
+- The final model is evaluated on the held-out test set and on an independent ICHT evaluation dataset.
 - All runs are tracked in MLflow on Azure ML.
 
 **Traditional ML baselines** (`traditional_ml_training/`)
