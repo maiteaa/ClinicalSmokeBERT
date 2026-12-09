@@ -54,6 +54,8 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
         ├── prevalence_category_cleaning.py     # Age, ethnicity and TFC recategorisation
         ├── plotting_functions.py               # Forest plots and figures
         └── pipeline_helpers.py
+── 4_annotation/                     # Streamlit annotation code
+    └── Streamlit_app.py             # App code
 ```
 
 ---
@@ -96,6 +98,18 @@ Annotation was carried out in a Streamlit labelling app, which reads from the Sn
 | `prevalence` | Trust-wide smoking prevalence with 95% CIs, recording completeness and trends over time |
 | `stratified_prevalence` | Prevalence by sex, ethnicity, IMD decile, age, admission type and treatment function |
 | `statistical_analysis` | Summary statistics, missingness audit, univariate analysis and multivariable GEE logistic regression |
+
+### 4. Annotation (`4_annotation/`)
+
+1. **Streamlit_app** (`Streamlit_app.py`) A Streamlit-in-Snowflake app used to manually label clinical notes for smoking
+status. It produces the gold-standard labels used for training and evaluation.
+
+- Each annotator sees only the notes assigned to them (via a username–event ID
+  mapping table), and progress is tracked across sessions.
+- Notes are shown with smoking-related keywords and ICD-10 codes highlighted.
+- Labels: Current smoker, Ex-smoker, Non-smoker, Never smoked, Unknown (multi-select).
+- Annotators can flag cases for second review and add free-text comments.
+- Annotations are written to a Snowflake output table, one row per note.
 
 ---
 
