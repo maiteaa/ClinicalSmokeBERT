@@ -40,21 +40,22 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 │       └── utils/                   # Text preprocessing, BERT vectoriser, param grids, file helpers
 │
 └── 3_analysis/                 # End-to-end inference and prevalence analysis
-    ├── main.ipynb                   # Orchestrates the pipeline steps
-    └── src/
-        ├── config_march.py          # Run configuration (steps to run, queries, tables, model paths)
-        ├── db_connection.py         # Snowflake / SQL Server connections
-        ├── pipeline_steps.py        # Preprocess → inference → prevalence → statistical analysis
-        ├── preprocessing.py         # Text cleaning and keyword windowing
-        ├── smoking_status_predict.py           # BERT and ML model inference
-        ├── smoking_status_dataset.py           # Data loading and saving
-        ├── smoking_status_data_utils.py        # Label mapping, post-processing, structured data formatting
-        ├── smoking_status_prevalence_calc.py   # Prevalence, completeness and trend calculations
-        ├── smoking_status_statistical_analysis.py  # Univariate/multivariate analysis (GEE)
-        ├── prevalence_category_cleaning.py     # Age, ethnicity and TFC recategorisation
-        ├── plotting_functions.py               # Forest plots and figures
-        └── pipeline_helpers.py
-── 4_annotation/                     # Streamlit annotation code
+│   ├── main.ipynb                   # Orchestrates the pipeline steps
+│   └── src/
+│       ├── config_march.py          # Run configuration (steps to run, queries, tables, model paths)
+│       ├── db_connection.py         # Snowflake / SQL Server connections
+│       ├── pipeline_steps.py        # Preprocess → inference → prevalence → statistical analysis
+│       ├── preprocessing.py         # Text cleaning and keyword windowing
+│       ├── smoking_status_predict.py           # BERT and ML model inference
+│       ├── smoking_status_dataset.py           # Data loading and saving
+│       ├── smoking_status_data_utils.py        # Label mapping, post-processing, structured data formatting
+│       ├── smoking_status_prevalence_calc.py   # Prevalence, completeness and trend calculations
+│       ├── smoking_status_statistical_analysis.py  # Univariate/multivariate analysis (GEE)
+│       ├── prevalence_category_cleaning.py     # Age, ethnicity and TFC recategorisation
+│       ├── plotting_functions.py               # Forest plots and figures
+│       └── pipeline_helpers.py
+│
+└── 4_annotation/                     # Streamlit annotation code
     └── Streamlit_app.py             # App code
 ```
 
