@@ -24,28 +24,28 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 
 ```
 .
-├── 1_pre_processing/            # Data extraction, cleaning, sampling for annotation, train/test split
+├── 1_pre_processing/                            # Data extraction, cleaning, sampling for annotation, train/test split
 │   ├── 1_pre_processing.ipynb
 │   ├── 2_sampling_evaluation_data.ipynb
 │   ├── 3_sampling_training_data.ipynb
 │   └── 4_split_training_data.ipynb
 │
-├── 2_training/                 # Model development
+├── 2_training/                                 # Model development
 │   ├── pretrained_models_training/
-│   │   └── main.ipynb               # Fine-tuning of BERT-family models (Optuna + MLflow)
+│   │   └── main.ipynb                          # Fine-tuning of BERT-family models (Optuna + MLflow)
 │   └── traditional_ml_training/
-│       ├── 1_train.ipynb            # Baseline ML models (TF-IDF / BERT embeddings)
-│       ├── 2_test.ipynb             # Validation, bootstrap CIs, ROC, confusion matrices
-│       ├── mlflow_utils/            # Helpers for logging datasets, models and metrics to MLflow
-│       └── utils/                   # Text preprocessing, BERT vectoriser, param grids, file helpers
+│       ├── 1_train.ipynb                       # Baseline ML models (TF-IDF / BERT embeddings)
+│       ├── 2_test.ipynb                        # Validation, bootstrap CIs, ROC, confusion matrices
+│       ├── mlflow_utils/                       # Helpers for logging datasets, models and metrics to MLflow
+│       └── utils/                              # Text preprocessing, BERT vectoriser, param grids, file helpers
 │
-└── 3_analysis/                 # End-to-end inference and prevalence analysis
-│   ├── main.ipynb                   # Orchestrates the pipeline steps
+└── 3_analysis/                                 # End-to-end inference and prevalence analysis
+│   ├── main.ipynb                              # Orchestrates the pipeline steps
 │   └── src/
-│       ├── config_march.py          # Run configuration (steps to run, queries, tables, model paths)
-│       ├── db_connection.py         # Snowflake / SQL Server connections
-│       ├── pipeline_steps.py        # Preprocess → inference → prevalence → statistical analysis
-│       ├── preprocessing.py         # Text cleaning and keyword windowing
+│       ├── config_march.py                     # Run configuration (steps to run, queries, tables, model paths)
+│       ├── db_connection.py                    # Snowflake / SQL Server connections
+│       ├── pipeline_steps.py                   # Preprocess → inference → prevalence → statistical analysis
+│       ├── preprocessing.py                    # Text cleaning and keyword windowing
 │       ├── smoking_status_predict.py           # BERT and ML model inference
 │       ├── smoking_status_dataset.py           # Data loading and saving
 │       ├── smoking_status_data_utils.py        # Label mapping, post-processing, structured data formatting
@@ -55,8 +55,8 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 │       ├── plotting_functions.py               # Forest plots and figures
 │       └── pipeline_helpers.py
 │
-└── 4_annotation/                     # Streamlit annotation code
-    └── Streamlit_app.py             # App code
+└── 4_annotation/                               # Streamlit annotation code
+    └── Streamlit_app.py                        # App code
 ```
 
 ---
@@ -70,7 +70,7 @@ The best-performing model is a fine-tuned ClinicalBERT classifier, referred to b
 3. **Training sample.** Also one event per patient, with vaping-related notes upsampled. Batches are balanced on keyword mix and source system, again with a 10% reviewer overlap.
 4. **Train/test split.** The annotated data is split 80/20, stratified by smoking status.
 
-Annotation was carried out in a Streamlit labelling app, which reads from the Snowflake tables written by these notebooks.
+Annotation was carried out in a Streamlit labelling app (see Step 4_annotation), which reads from the Snowflake tables written by these notebooks.
 
 ### 2. Model training (`2_training/`)
 
